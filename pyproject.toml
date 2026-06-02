@@ -1,0 +1,35 @@
+[project]
+name = "tokenminning"
+version = "0.1.0"
+description = "A daily prompt-minimising word game."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.30.0",
+    "fastapi[standard]>=0.116.0",
+    "greenlet>=3.2.0",
+    "pydantic-ai-slim[google]>=1.0.0",
+    "pydantic-settings>=2.10.0",
+    "sqlalchemy>=2.0.40",
+    "tiktoken>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "aiosqlite>=0.21.0",
+    "httpx>=0.28.0",
+    "pytest>=8.4.0",
+    "pytest-asyncio>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
